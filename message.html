@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just For You ✨</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+    .card {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      animation: fadeIn 1.2s ease;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+      color: #555;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-day {
+      background: #ff758c;
+      color: white;
+    }
+    .btn-excite {
+      background: #6a11cb;
+      color: white;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .response {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: #444;
+      min-height: 40px;
+      animation: pop 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hey, Chahat 🌸</h1>
+    <p>I made this little page just to check in on you.</p>
+
+    <button class="btn-day" onclick="askDay()">How was your day?</button>
+    <button class="btn-excite" onclick="askExciting()">Tell me something exciting ✨</button>
+
+    <div class="response" id="response"></div>
+  </div>
+
+  <script>
+    function askDay() {
+      const messages = [
+        "I hope it treated you gently 💕",
+        "Was it tiring or did it make you smile today? 😊",
+        "No matter how it went, I'm proud of you 🌷",
+        "I hope there was at least one moment that made you feel happy ✨"
+      ];
+      showMessage(messages);
+    }
+
+    function askExciting() {
+      const messages = [
+        "I want to hear everything 😌",
+        "Even the smallest exciting thing counts ✨",
+        "Your stories are my favorite 📖💖",
+        "Okay now you *have* to tell me 👀"
+      ];
+      showMessage(messages);
+    }
+
+    function showMessage(arr) {
+      const msg = arr[Math.floor(Math.random() * arr.length)];
+      document.getElementById("response").innerText = msg;
+    }
+  </script>
+</body>
+</html>
